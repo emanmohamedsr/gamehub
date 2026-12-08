@@ -9,14 +9,26 @@ import {
   SidebarHeader,
   SidebarGroup,
 } from "@/components/ui/sidebar";
-import genres from "@/data/genres";
 import { cn } from "@/lib/utils"; 
-
-const GENRES = genres.results;
+import useGenres from "@/features/genres/hooks";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 export function AppSidebar() {
-  const [selectedGenre, setSelectedGenre] = useState<number | null>(null);
+  const { data } = useGenres();
+  const pathName = usePathname();
+  const searchParams = useSearchParams();
+  const router = useRouter()
+  const selectedGenre = searchParams.get("genres") || null;
 
+  const selectGenre = (genreId: string| null) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (genreId) {
+      params.set("genres", genreId);
+    } else {
+      params.delete("genres");
+    }
+    router.push(`${pathName}?${params.toString()}`); 
+  }
 
   return (
     <Sidebar  className="mt-16 bg-black" collapsible="offcanvas">
@@ -36,7 +48,7 @@ export function AppSidebar() {
       <SidebarContent className="px-3 pb-10">
         <SidebarGroup className="flex flex-col gap-1.5">
           <button
-                onClick={() => setSelectedGenre(null)}
+                onClick={() => selectGenre(null)}
                 className={cn(
                   "flex w-full items-center gap-4 rounded-xl px-3 py-2 text-left transition-all duration-300",
                   !selectedGenre 
@@ -58,13 +70,13 @@ export function AppSidebar() {
               </button>
         </SidebarGroup>
         <SidebarGroup className="flex flex-col gap-1.5">
-          {GENRES.map((genre) => {
-            const isSelected = selectedGenre === genre.id;
+          {data?.results.map((genre) => {
+            const isSelected = selectedGenre === genre.id.toString();
 
             return (
               <button
                 key={genre.id}
-                onClick={() => setSelectedGenre(genre.id)}
+                onClick={() => selectGenre(genre.id.toString())}
                 className={cn(
                   "flex w-full items-center gap-4 rounded-xl px-3 py-2 text-left transition-all duration-300",   
                   isSelected 
