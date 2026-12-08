@@ -6,6 +6,7 @@ import useGames from "../hooks/use-games";
 import { GameCard,GamesSkeleton } from ".";
 import { useSearchParams } from "next/navigation";
 import { useQueryFilters } from "../hooks/use-query-filters";
+import { EmptySection } from "./ui";
 
 const Games = () => {
     const filters = useQueryFilters()
@@ -26,7 +27,7 @@ const Games = () => {
             next={fetchNextPage}
             hasMore={hasNextPage}
             loader={<GamesSkeleton skeletonCount={4} />}
-            endMessage={<p style={{ textAlign: 'center' }}>All items loaded.</p>}
+            endMessage={<EmptySection />}
             >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
     

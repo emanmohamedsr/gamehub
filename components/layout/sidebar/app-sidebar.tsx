@@ -57,12 +57,12 @@ export function AppSidebar() {
         </SidebarGroup>
         <SidebarGroup className="flex flex-col gap-1.5">
           {data?.results.map((genre) => {
-            const isSelected = filters.genres === genre.id.toString();
+            const isSelected = filters.genres === genre.slug;
 
             return (
               <button
                 key={genre.id}
-                onClick={() => setFilter("genres", genre.id.toString())}
+                onClick={() => setFilter("genres", genre.slug)}
                 className={cn(
                   "flex w-full items-center gap-4 rounded-xl px-3 py-2 text-left transition-all duration-300",   
                   isSelected 
