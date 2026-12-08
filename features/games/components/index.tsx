@@ -1,0 +1,6 @@
+export {default as GameCard} from './GameCard'
+export {default as GameCardSkeleton} from './GameCardSkeleton'
+export {default as Games} from './Games'
+export {default as PlatformIconList} from './PlatformIconList'
+export {default as GamesBreadcrumb} from './GamesBreadcrumb'
+export {default as GamesSkeleton} from './GamesSkeleton'
