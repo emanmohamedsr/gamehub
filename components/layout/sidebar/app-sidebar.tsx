@@ -1,35 +1,21 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarHeader,
   SidebarGroup,
+  SidebarHeader,
 } from "@/components/ui/sidebar";
-import { cn } from "@/lib/utils"; 
+import { useQueryFilters } from "@/features/games/hooks/use-query-filters";
 import useGenres from "@/features/genres/hooks";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 export function AppSidebar() {
+  const { filters, setFilter } = useQueryFilters();
   const { data } = useGenres();
-  const pathName = usePathname();
-  const searchParams = useSearchParams();
-  const router = useRouter()
-  const selectedGenre = searchParams.get("genres") || null;
-
-  const selectGenre = (genreId: string| null) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (genreId) {
-      params.set("genres", genreId);
-    } else {
-      params.delete("genres");
-    }
-    router.push(`${pathName}?${params.toString()}`); 
-  }
-
+  
   return (
     <Sidebar  className="mt-16 bg-black" collapsible="offcanvas">
       <SidebarHeader className="p-4 flex flex-row items-center justify-start gap-2">
@@ -48,10 +34,10 @@ export function AppSidebar() {
       <SidebarContent className="px-3 pb-10">
         <SidebarGroup className="flex flex-col gap-1.5">
           <button
-                onClick={() => selectGenre(null)}
+                onClick={() => setFilter("genres", null)}
                 className={cn(
                   "flex w-full items-center gap-4 rounded-xl px-3 py-2 text-left transition-all duration-300",
-                  !selectedGenre 
+                  !filters.genres 
                     ? "bg-brand-mid/20 text-brand-mid border-l-4 border-brand-mid font-semibold shadow-[0_0_15px_rgba(219,39,119,0.15)]" 
                     : "text-mauve-900 dark:text-mauve-100 hover:bg-white/10 hover:shadow-md"
                 )}
@@ -71,12 +57,12 @@ export function AppSidebar() {
         </SidebarGroup>
         <SidebarGroup className="flex flex-col gap-1.5">
           {data?.results.map((genre) => {
-            const isSelected = selectedGenre === genre.id.toString();
+            const isSelected = filters.genres === genre.id.toString();
 
             return (
               <button
                 key={genre.id}
-                onClick={() => selectGenre(genre.id.toString())}
+                onClick={() => setFilter("genres", genre.id.toString())}
                 className={cn(
                   "flex w-full items-center gap-4 rounded-xl px-3 py-2 text-left transition-all duration-300",   
                   isSelected 

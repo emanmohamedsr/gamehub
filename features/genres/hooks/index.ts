@@ -6,7 +6,7 @@ const useGenres = () => {
     return useQuery({
         queryKey: ['genres'],
         queryFn: ()=> fetchGenres(),
-        staleTime: 1000 * 60 * 60,
+        staleTime: 1000 * 60 * 60 * 24,
         placeholderData: GENRES
     })
 }

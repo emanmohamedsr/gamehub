@@ -1,3 +1,21 @@
+type TPlatform = {
+    id: number;
+    name: string;
+    slug: string;
+    games_count: number;
+    image_background: string;
+    image: string | null;
+    year_start: number | null;
+    year_end: number | null;
+}
+
+type TParentPlatform = {
+    id: number;
+    name: string;
+    slug: string;
+    platforms: TPlatform[];
+}
+
 type TGameRating = {
     "id": number,
     "title": string,
@@ -67,4 +85,4 @@ type FetchResponse<T> = {
     results: T[];
 }
 
-export type { TGame, TGameRating, TGameParentPlatform, TGameGenre, TShortScreenshot, TMovie, TGamePublisher, FetchResponse }
+export type { TPlatform, TParentPlatform, TGame, TGameRating, TGameParentPlatform, TGameGenre, TShortScreenshot, TMovie, TGamePublisher, FetchResponse }

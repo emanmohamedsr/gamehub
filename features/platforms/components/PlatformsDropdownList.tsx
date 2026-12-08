@@ -1,0 +1,55 @@
+"use client"
+
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
+import { useQueryFilters } from "@/features/games/hooks/use-query-filters"
+import usePlatforms from "../hooks/inex"
+
+const PlatformsDropdownList = () => {
+  const {data: platforms} = usePlatforms()
+  const { filters, setFilter } = useQueryFilters();
+  
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="outline" size="lg" className="h-12 px-6 text-base">
+            Platforms <span className="ml-2">▼</span>
+          </Button>
+        }
+      />
+      <DropdownMenuContent className="w-72 max-h-96 overflow-y-auto">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="text-base">Platforms filter</DropdownMenuLabel>
+          <DropdownMenuCheckboxItem
+            className="py-3 text-base"
+            checked={!filters.platforms}
+            onCheckedChange={() =>
+              setFilter("platforms", null)
+            }
+          >
+            All Platforms
+          </DropdownMenuCheckboxItem>
+          {platforms?.results.map((platform)=> (
+            <DropdownMenuCheckboxItem
+            className="py-3 text-base"
+            key={platform.id}
+            checked={filters.platforms === platform.id.toString()}
+            onCheckedChange={() => setFilter("platforms", platform.id.toString())}
+          >
+            {platform.name}
+            </DropdownMenuCheckboxItem>
+          ))}
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+export default PlatformsDropdownList

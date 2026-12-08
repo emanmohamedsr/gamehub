@@ -2,14 +2,14 @@
 
 import { Fragment } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
-import useGames from "../hooks";
+import useGames from "../hooks/use-games";
 import { GameCard,GamesSkeleton } from ".";
 import { useSearchParams } from "next/navigation";
+import { useQueryFilters } from "../hooks/use-query-filters";
 
 const Games = () => {
-    const searchParams = useSearchParams();
-    const genres = searchParams.get("genres") || undefined;
-    const { data, isLoading, fetchNextPage, hasNextPage } = useGames({ genres });
+    const filters = useQueryFilters()
+    const { data, isLoading, fetchNextPage, hasNextPage } = useGames(filters);
 
 
     if (isLoading) {
