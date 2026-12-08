@@ -5,8 +5,8 @@ export default function sidebar({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <AppSidebar />
+      <SidebarTrigger className={"block md:hidden"} />
       <main>
-        <SidebarTrigger />
         {children}
       </main>
     </SidebarProvider>
