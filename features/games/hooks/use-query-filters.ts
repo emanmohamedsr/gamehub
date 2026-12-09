@@ -1,9 +1,7 @@
 "use client"
 
-import { ALLOWED_PARAMETERS, AllowedParameter } from "@/types"
+import { FILTER_KEYS, Filters, FilterKey  } from "@/types"
 import { useRouter, usePathname, useSearchParams } from "next/navigation"
-
-export type Filters = Partial<Record<AllowedParameter, string>>
 
 export function useQueryFilters() {
   const router = useRouter()
@@ -11,18 +9,23 @@ export function useQueryFilters() {
   const searchParams = useSearchParams()
 
   const filters: Filters = {}
-  for (const key of ALLOWED_PARAMETERS) {
+  for (const key of FILTER_KEYS) {
     const value = searchParams.get(key)
     if (value) filters[key] = value
   }
 
-  const setFilter = (key: AllowedParameter, value: string | null) => {
-    const params = new URLSearchParams(searchParams.toString())
+  const setFilters = (updates: Partial<Record<FilterKey, string | null>>, options?: { path?: string }) => {
+  const params = new URLSearchParams(searchParams.toString())
+  for (const [key, value] of Object.entries(updates)) {
     if (value) params.set(key, value)
     else params.delete(key)
-    const query = params.toString()
-    router.push(query? `${pathname}?${query}` : pathname)
+  }
+  const query = params.toString()
+  const target = options?.path ?? pathname
+  router.push(query ? `${target}?${query}` : target)
   }
 
-  return { filters, setFilter }
+  const setFilter = (key: FilterKey, value: string | null) => setFilters({ [key]: value })
+
+  return { filters, setFilter, setFilters }
 }

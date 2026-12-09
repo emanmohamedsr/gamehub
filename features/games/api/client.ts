@@ -1,5 +1,4 @@
-import type { TGame, FetchResponse } from "@/types";
-import { Filters } from "../hooks/use-query-filters";
+import type { TGame, FetchResponse, Filters } from "@/types";
 
 interface FetchGamesParams {
   page: number;
@@ -13,5 +12,14 @@ export async function fetchGames({ page, filters = {} }: FetchGamesParams): Prom
   })
   const res = await fetch(`/api/games?${params}`);
   if (!res.ok) throw new Error("Failed to fetch games");
+  return res.json();
+}
+
+
+
+export async function fetchGameSuggestions(search: string, signal?: AbortSignal): Promise<FetchResponse<TGame>> {
+  const parmas = new URLSearchParams({search, page_size: "5"});
+  const res = await fetch(`/api/games?${parmas}`, { signal });
+  if (!res.ok) throw new Error("Failed to fetch game suggestions");
   return res.json();
 }

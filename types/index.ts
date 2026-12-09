@@ -59,25 +59,25 @@ type TGamePublisher = {
     "name": string,
 }
 
-type TGame = {
-    "id": number,
-    "slug": string,
-    "name": string,
-    "background_image": string,
-    "rating": number,
-    "rating_top": number,
-    "ratings": TGameRating[],
-    "ratings_count": number,
-    "metacritic": number,
-    esrb_rating?: { id: number; slug: string; name: string } | null,
-    "playtime": number,
-    "parent_platforms": TGameParentPlatform[],
-    "genres": TGameGenre[],
-    "short_screenshots": TShortScreenshot[]
+    type TGame = {
+        "id": number,
+        "slug": string,
+        "name": string,
+        "background_image": string,
+        "rating": number,
+        "rating_top": number,
+        "ratings": TGameRating[],
+        "ratings_count": number,
+        "metacritic": number,
+        esrb_rating?: { id: number; slug: string; name: string } | null,
+        "playtime": number,
+        "parent_platforms": TGameParentPlatform[],
+        "genres": TGameGenre[],
+        "short_screenshots": TShortScreenshot[]
 
-    "description_raw"?: string,
-    "publishers"?: TGamePublisher[]
-}
+        "description_raw"?: string,
+        "publishers"?: TGamePublisher[]
+    }
 
 type FetchResponse<T> = {
     count: number;
@@ -88,6 +88,9 @@ type FetchResponse<T> = {
 
 export type { TPlatform, TParentPlatform, TGame, TGameRating, TGameParentPlatform, TGameGenre, TShortScreenshot, TMovie, TGamePublisher, FetchResponse }
 
-export const ALLOWED_PARAMETERS = ["page", "genres", "parent_platforms", "ordering", "search"] as const
-export type AllowedParameter =
-  (typeof ALLOWED_PARAMETERS)[number];
+export const FILTER_KEYS = ["genres", "parent_platforms", "ordering", "search"] as const
+export type FilterKey = (typeof FILTER_KEYS)[number]
+export type Filters = Partial<Record<FilterKey, string>>
+
+export const ALLOWED_PARAMETERS = [...FILTER_KEYS, "page", "page_size"] as const
+export type AllowedParameter = (typeof ALLOWED_PARAMETERS)[number]
