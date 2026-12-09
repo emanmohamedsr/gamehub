@@ -72,7 +72,7 @@ export function AppSidebar() {
               >
                 <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg">
                   <Image 
-                    src={genre.image_background} 
+                    src={genre.image_background|| "/assets/no-image-placeholder.webp"} 
                     alt={genre.name} 
                     fill
                     sizes="40px"

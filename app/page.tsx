@@ -18,7 +18,7 @@ export default function HomePage() {
           height={300}
           alt="Game Hub Hero Character"
           className="hidden lg:block absolute left-0 bottom-0 lg:w-[400px] 2xl:w-[500px] object-contain drop-shadow-[0_0_30px_rgba(193,39,119,0.5)] animate-fade-in-left"
-          style={{ zIndex: 0, animationDelay: '500ms' }}
+          style={{ zIndex: 0, animationDelay: '50ms' }}
         />
 
       <div className="lg:ml-auto lg:mr-40 flex flex-col items-start justify-center animate-fade-in-right">

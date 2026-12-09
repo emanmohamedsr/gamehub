@@ -17,7 +17,7 @@ const PlatformsDropdownList = () => {
   const {data: platforms} = usePlatforms()
   const { filters, setFilter } = useQueryFilters();
 
-  const isActive = filters.platforms;
+  const isActive = filters.parent_platforms;
   
   return (
     <DropdownMenu>
@@ -31,9 +31,9 @@ const PlatformsDropdownList = () => {
           <DropdownMenuLabel className="text-base">Platforms filter</DropdownMenuLabel>
           <DropdownMenuCheckboxItem
             className="py-3 text-base"
-            checked={!filters.platforms}
+            checked={!filters.parent_platforms}
             onCheckedChange={() =>
-              setFilter("platforms", null)
+              setFilter("parent_platforms", null)
             }
           >
             All Platforms
@@ -42,8 +42,8 @@ const PlatformsDropdownList = () => {
             <DropdownMenuCheckboxItem
             className="py-3 text-base"
             key={platform.id}
-            checked={filters.platforms === platform.id.toString()}
-            onCheckedChange={() => setFilter("platforms", platform.id.toString())}
+            checked={filters.parent_platforms === platform.id.toString()}
+            onCheckedChange={() => setFilter("parent_platforms", platform.id.toString())}
           >
             {platform.name}
             </DropdownMenuCheckboxItem>

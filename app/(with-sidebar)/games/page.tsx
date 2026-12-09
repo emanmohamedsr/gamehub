@@ -1,5 +1,4 @@
-import Games from '@/features/games/components/Games'
-import GamesBreadcrumb from '@/features/games/components/GamesBreadcrumb'
+import { SortSelect, Games, GamesBreadcrumb } from '@/features/games/components'
 import { PlatformsDropdownList } from '@/features/platforms/components'
 
 const GamesPage = () => {
@@ -7,7 +6,10 @@ const GamesPage = () => {
     <div>
       <div className="flex items-center justify-between container mx-auto px-4 py-8">
         <GamesBreadcrumb  />
-        <PlatformsDropdownList />
+        <div className='space-x-4'>
+          <SortSelect />
+          <PlatformsDropdownList />
+        </div>
       </div>
       <section className="container mx-auto px-4 py-8">
         <Games />

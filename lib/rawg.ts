@@ -1,7 +1,5 @@
 import "server-only";
 
-const BASE_URL = "https://api.rawg.io/api";
-
 export class RawgError extends Error {
   constructor(public status: number) {
     super(`RAWG request failed with status ${status}`);
@@ -13,7 +11,7 @@ export async function rawgFetch<T>(
   params: Record<string, string> = {},
   revalidate = 3600
 ): Promise<T> {
-  const url = new URL(`${BASE_URL}${endpoint}`);
+  const url = new URL(`${process.env.RAWG_BASE_URL}${endpoint}`);
   Object.entries({ ...params, key: process.env.RAWG_API_KEY! }).forEach(
     ([k, v]) => url.searchParams.set(k, v)
   );

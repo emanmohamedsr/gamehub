@@ -69,6 +69,7 @@ type TGame = {
     "ratings": TGameRating[],
     "ratings_count": number,
     "metacritic": number,
+    esrb_rating?: { id: number; slug: string; name: string } | null,
     "playtime": number,
     "parent_platforms": TGameParentPlatform[],
     "genres": TGameGenre[],
@@ -86,3 +87,7 @@ type FetchResponse<T> = {
 }
 
 export type { TPlatform, TParentPlatform, TGame, TGameRating, TGameParentPlatform, TGameGenre, TShortScreenshot, TMovie, TGamePublisher, FetchResponse }
+
+export const ALLOWED_PARAMETERS = ["page", "genres", "parent_platforms", "ordering", "search"] as const
+export type AllowedParameter =
+  (typeof ALLOWED_PARAMETERS)[number];
