@@ -59,25 +59,25 @@ type TGamePublisher = {
     "name": string,
 }
 
-    type TGame = {
-        "id": number,
-        "slug": string,
-        "name": string,
-        "background_image": string,
-        "rating": number,
-        "rating_top": number,
-        "ratings": TGameRating[],
-        "ratings_count": number,
-        "metacritic": number,
-        esrb_rating?: { id: number; slug: string; name: string } | null,
-        "playtime": number,
-        "parent_platforms": TGameParentPlatform[],
-        "genres": TGameGenre[],
-        "short_screenshots": TShortScreenshot[]
+type TGame = {
+    "id": number,
+    "slug": string,
+    "name": string,
+    "background_image": string,
+    "rating": number,
+    "rating_top": number,
+    "ratings": TGameRating[],
+    "ratings_count": number,
+    "metacritic": number,
+    "esrb_rating"?: { id: number; slug: string; name: string } | null,
+    "playtime": number,
+    "parent_platforms": TGameParentPlatform[],
+    "genres": TGameGenre[],
+    "short_screenshots": TShortScreenshot[]
 
-        "description_raw"?: string,
-        "publishers"?: TGamePublisher[]
-    }
+    "description_raw"?: string,
+    "publishers"?: TGamePublisher[]
+}
 
 type FetchResponse<T> = {
     count: number;

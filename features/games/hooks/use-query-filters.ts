@@ -1,6 +1,6 @@
 "use client"
 
-import { FILTER_KEYS, Filters, FilterKey  } from "@/types"
+import { FILTER_KEYS, type Filters, FilterKey  } from "@/types"
 import { useRouter, usePathname, useSearchParams } from "next/navigation"
 
 export function useQueryFilters() {
