@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchGames } from "../api/client";
-import { Filters } from "./use-query-filters";
+import { type Filters } from "@/types";
 
 interface UseGamesFilters {
   filters: Filters

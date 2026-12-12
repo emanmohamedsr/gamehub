@@ -20,11 +20,10 @@ export function AppSidebar() {
     <Sidebar  className="mt-16 bg-black" collapsible="offcanvas">
       <SidebarHeader className="p-4 flex flex-row items-center justify-start gap-2">
         <Image
-          src="/logo.webp"
+          src="/logo.png"
           alt="Logo"
           width={40}
           height={40}
-          className="rounded-full object-cover"
         />
         <span className="hidden bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-lg sm:text-xl font-black tracking-tight text-transparent md:inline-block">
           Genres
