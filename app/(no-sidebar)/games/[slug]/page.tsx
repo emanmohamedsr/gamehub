@@ -16,6 +16,8 @@ const Gamepage = async ({ params }: GamePageProps) => {
     getGameMovies(gameSlug),
   ]);
 
+  console.log(game)
+
   const screenshots = screenshotsData.results; 
   const movies = moviesData.results; 
 

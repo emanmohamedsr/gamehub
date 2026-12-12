@@ -1,8 +1,6 @@
-import { Search } from "lucide-react"
+import { ModeToggle } from "@/components/shared"
 import Image from "next/image"
 import Link from "next/link"
-import { ModeToggle } from "@/components/shared"
-import {SearchDialog} from "@/features/search/components"
 
 const NavBar = () => {
   return (
@@ -24,29 +22,12 @@ const NavBar = () => {
               GAME HUB
             </span>
           </Link>
-          
-          <div className="hidden flex-1 max-w-md md:block">
-            <SearchDialog />
-          </div>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          <div className="block md:hidden">
-             <SearchDialog />
-          </div>
-
           <ModeToggle />
           
           <div className="hidden h-6 w-px bg-border/50 sm:block" />
-          
-          <div className="flex items-center gap-1 sm:gap-2">
-            <button className="hidden h-8 sm:h-9 items-center justify-center rounded-md px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground sm:inline-flex">
-              Log in
-            </button>
-            <button className="inline-flex h-8 sm:h-9 items-center justify-center rounded-md bg-primary px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90">
-              Sign up
-            </button>
-          </div>
         </div>
         
       </div>
