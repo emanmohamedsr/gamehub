@@ -21,7 +21,7 @@ const DynamicBreadcrumb = () => {
   const linkStyle = "font-medium text-muted-foreground hover:text-brand-mid transition-colors text-lg sm:text-xl hidden md:inline-block";
 
   return (
-    <Breadcrumb>
+    <Breadcrumb className="hidden md:block">
       <BreadcrumbList>
         <BreadcrumbItem>
           {pathNames.length === 0 ? (
