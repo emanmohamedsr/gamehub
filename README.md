@@ -1,11 +1,10 @@
 <h1>
   <img src="./public/logo.png" alt="GameHub logo" width="40" height="40" align="absmiddle" />
-  <a href="DEMO_LINK">GameHub</a>
-</h1>
+<a href="https://gamehub-nextjs-v0.vercel.app">GameHub</a></h1>
 
 A fast, responsive game discovery app. Browse games with infinite scroll, filter by genre and platform, sort, search with live suggestions, and open a details page with trailer and screenshots. Every filter lives in the URL, so any view can be shared or bookmarked.
 
-**[Live demo](DEMO_LINK)**
+**[Live demo](https://gamehub-nextjs-v0.vercel.app)**
 
 
 ---
@@ -106,7 +105,7 @@ types/                          # shared TypeScript types
 
 ```bash
 # 1. Clone
-git clone REPO_URL
+git clone https://github.com/emanmohamedsr/gamehub
 cd gamehub
 
 # 2. Install
@@ -149,4 +148,4 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Built by **Eman**
 
-[Email](eman.soliman.dev@gmail.com) · [GitHub](https://github.com/emanmohamedsr) · [LinkedIn](https://www.linkedin.com/in/eman-soliman-33a550329/) · [Portfolio](https://eman-soliman.vercel.app/)
+[Email]([Email](mailto:eman.soliman.dev@gmail.com)) · [GitHub](https://github.com/emanmohamedsr) · [LinkedIn](https://www.linkedin.com/in/eman-soliman-33a550329/) · [Portfolio](https://eman-soliman.vercel.app/)
